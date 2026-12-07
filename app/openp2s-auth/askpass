@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Sudo reads the password directly from this helper's standard output.
+if [ -x /usr/bin/zenity ]; then
+    exec /usr/bin/zenity --password --title='OpenP2S GUI — Ubuntu Password'
+fi
+for helper in /usr/bin/ksshaskpass /usr/bin/ssh-askpass; do
+    if [ -x "$helper" ]; then
+        exec "$helper" 'Enter your Ubuntu password to authorize the OpenP2S GUI VPN tunnel.'
+    fi
+done
+printf '%s\n' 'OpenP2S GUI needs Zenity or a desktop askpass helper.' >&2
+exit 1

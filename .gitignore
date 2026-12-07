@@ -1,0 +1,16 @@
+/dist/
+/build/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.xml
+*.ovpn
+*.pfx
+*.p12
+*.pem
+*.key
+*.zip
+*.deb
+*.pyz

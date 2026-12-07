@@ -1,0 +1,11 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# OpenP2S resolves sudo via PATH. Enable askpass for this application only.
+if [ -x /usr/bin/sudo.ws ]; then
+    sudo_command=/usr/bin/sudo.ws
+else
+    sudo_command=/usr/bin/sudo
+fi
+SUDO_ASKPASS="${0%/*}/askpass"
+export SUDO_ASKPASS
+exec "$sudo_command" -A "$@"
