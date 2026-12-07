@@ -2,6 +2,19 @@
 
 A Linux desktop interface for [OpenP2S](https://github.com/wyruweso/openp2s). It imports Azure VPN Client XML profiles and lets you connect to Azure VPN Gateway with Microsoft Entra ID. The app shows tunnel status, the assigned address, and recent connection activity.
 
+## Screenshots
+
+These screenshots show the app in a simulated studio network. Profiles, gateway names, addresses, and activity are fictional.
+
+### Tunnel dashboard
+
+![OpenP2S GUI connected to the fictional Northstar Studio profile, showing three saved profiles and the assigned tunnel address](docs/screenshots/connected.png)
+
+| Browser sign-in | Connection activity |
+| --- | --- |
+| [![OpenP2S GUI waiting for Microsoft Entra sign-in in the browser](docs/screenshots/browser-sign-in.png)](docs/screenshots/browser-sign-in.png) | [![Activity window showing simulated authentication, certificate verification, Azure routes, and DNS setup](docs/screenshots/connection-activity.png)](docs/screenshots/connection-activity.png) |
+| The connection screen shows when to finish Microsoft sign-in in the browser. | The Activity window shows the steps behind the connection status. |
+
 ## Install on Ubuntu
 
 Use an x86-64 Ubuntu desktop with Python 3, PyQt6, `dpkg-deb`, and a desktop password dialog helper such as Zenity. The application and its menu entry install for the current user.
